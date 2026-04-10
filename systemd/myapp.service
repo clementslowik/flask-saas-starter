@@ -1,0 +1,16 @@
+[Unit]
+Description=My SaaS App (Flask Starter Kit)
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/myapp
+ExecStart=/usr/bin/python3 /opt/myapp/app.py
+Restart=always
+RestartSec=5
+Environment=PORT=8080
+Environment=SECRET_KEY=change-me-in-production
+
+[Install]
+WantedBy=multi-user.target
